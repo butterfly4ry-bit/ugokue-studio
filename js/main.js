@@ -50,7 +50,7 @@ window.addEventListener('orientationchange', () => setTimeout(onResize, 260));
 bus.on('resize', () => setTimeout(onResize, 40));
 
 /* ---------------- 入力 ---------------- */
-attach(stage);
+attach(glCanvas);
 initUI(glCanvas);
 
 // 「触った方を見る」用。編集の邪魔をしないよう、アニメ／保存タブのときだけ。

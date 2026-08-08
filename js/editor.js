@@ -32,12 +32,16 @@ export const uiState = { marquee: null, boneDraft: null, pointer: null };
 export function setView(v) { view = v; }
 export function setEval(e) { ev = e; }
 
+/**
+ * 指の受け口。ステージ全体ではなく描画キャンバスに付けること。
+ * ステージに付けると、上に重ねているツールバーのタップまで
+ * ここで preventDefault してしまい、ボタンが押せなくなる。
+ */
 export function attach(el) {
   el.addEventListener('pointerdown', onDown, { passive: false });
   el.addEventListener('pointermove', onMove, { passive: false });
   el.addEventListener('pointerup', onUp);
   el.addEventListener('pointercancel', onUp);
-  el.addEventListener('pointerleave', onUp);
   el.addEventListener('wheel', onWheel, { passive: false });
 }
 
