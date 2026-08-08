@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+<meta name="theme-color" content="#0f1016">
+<meta name="description" content="イラストにメッシュとボーンを入れて動かす、スマホで使えるモデリング＆アニメーションツール。完全オフライン動作。">
+<title>ウゴク絵スタジオ</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ウゴク絵">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ 上部バー ============ -->
+  <header id="topbar">
+    <button class="tb" id="btnMenu" aria-label="メニュー">☰</button>
+    <div id="title">ウゴク絵</div>
+    <div class="spacer"></div>
+    <button class="tb" id="btnUndo" aria-label="元に戻す">↶</button>
+    <button class="tb" id="btnRedo" aria-label="やり直し">↷</button>
+    <button class="tb" id="btnFit" aria-label="全体表示">⛶</button>
+    <button class="tb prim" id="btnPlay" aria-label="再生">▶</button>
+  </header>
+
+  <!-- ============ キャンバス ============ -->
+  <main id="stage">
+    <canvas id="gl"></canvas>
+    <canvas id="ov"></canvas>
+    <div id="hint"></div>
+    <div id="toolbar"></div>
+    <div id="fps"></div>
+  </main>
+
+  <!-- ============ 下部パネル ============ -->
+  <section id="sheet" class="mid">
+    <div id="grip"><span></span></div>
+    <div id="panels">
+      <div class="panel" data-tab="parts"></div>
+      <div class="panel" data-tab="mesh"></div>
+      <div class="panel" data-tab="bone"></div>
+      <div class="panel" data-tab="param"></div>
+      <div class="panel" data-tab="anim"></div>
+      <div class="panel" data-tab="out"></div>
+    </div>
+  </section>
+
+  <!-- ============ タブバー ============ -->
+  <nav id="tabs">
+    <button data-tab="parts" class="on"><i>🖼</i><span>パーツ</span></button>
+    <button data-tab="mesh"><i>🕸</i><span>メッシュ</span></button>
+    <button data-tab="bone"><i>🦴</i><span>ボーン</span></button>
+    <button data-tab="param"><i>🎚</i><span>パラメータ</span></button>
+    <button data-tab="anim"><i>🎬</i><span>アニメ</span></button>
+    <button data-tab="out"><i>💾</i><span>保存</span></button>
+  </nav>
+
+</div>
+
+<!-- ============ モーダル ============ -->
+<div id="modal" hidden>
+  <div id="modalBox">
+    <div id="modalTitle"></div>
+    <div id="modalBody"></div>
+    <div id="modalBtns"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<input type="file" id="filePick" accept="image/*" multiple hidden>
+<input type="file" id="jsonPick" accept=".ugoku,application/json" hidden>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
